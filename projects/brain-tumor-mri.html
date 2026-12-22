@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A brain MRI analysis pipeline combining image classification, tumor segmentation, and object detection to study complementary approaches to medical-image analysis."><meta name="theme-color" content="#070c0f">
+<title>Brain Tumor MRI Detection | Mohamed Wael</title><link rel="stylesheet" href="../assets/project.css"><meta property="og:type" content="website">
+<meta property="og:title" content="Brain Tumor MRI Detection | Mohamed Wael">
+<meta property="og:description" content="A brain MRI analysis pipeline combining image classification, tumor segmentation, and object detection to study complementary approaches to medical-image analysis.">
+<link rel="icon" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../assets/shared.css">
+<script defer src="../assets/navigation.js"></script></head>
+<body data-project="brain-tumor-mri">
+<header class="site-header"><div class="container navbar">
+<a class="brand" href="../index.html#home"><svg viewBox="0 0 52 32" fill=none stroke=currentColor stroke-width=4 stroke-linejoin=round aria-hidden=true><path d="M2 29L10 4l7 20L26 4l9 24 7-20M18 4l8 24L35 4l7 20 8-21"/></svg><span>Mohamed Wael</span></a>
+<nav id="main-nav" class="nav-links" aria-label="Main navigation"><a href="../index.html#home">Home</a><a href="../index.html#projects">Projects</a><a href="../index.html#experience">Experience</a><a href="../index.html#education">Education</a><a href="../index.html#about">About</a><a href="../index.html#contact">Contact</a></nav>
+<a class="nav-cta" href="../assets/Mohamed_Wael_CV.pdf" download="Mohamed_Wael_CV.pdf" type="application/pdf">Download CV <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg></a>
+<button class="menu-btn" aria-label="Toggle navigation" aria-controls="main-nav" aria-expanded="false">☰</button>
+</div></header>
+<main><div class="container">
+<a class="back-link" href="../index.html#projects">← Back to selected work</a>
+<section class="project-hero">
+<div class="hero-grid"><div class="project-intro">
+<div class="eyebrow">Project 02 · Machine Learning / Computer Vision</div>
+<h1 class="project-title">Brain Tumor MRI <em>Detection</em></h1>
+<p class="project-lead">A brain MRI analysis pipeline combining image classification, tumor segmentation, and object detection to study complementary approaches to medical-image analysis.</p>
+<div class="project-actions" data-project="brain-tumor-mri">
+<a class="btn btn-primary action-github" hidden target="_blank" rel="noopener">GitHub repository ↗</a>
+<a class="btn btn-quiet action-linkedin" hidden target="_blank" rel="noopener">LinkedIn post ↗</a>
+<a class="btn btn-quiet action-live" hidden target="_blank" rel="noopener">Live demo ↗</a>
+</div></div>
+<div class="project-art"><svg viewBox="0 0 620 250" fill="none" role="img" aria-label="MRI image analysis through classification, segmentation and detection">
+<defs><radialGradient id="mriGlow"><stop stop-color="#b7c8ff" stop-opacity=".42"/><stop offset="1" stop-color="#b7c8ff" stop-opacity="0"/></radialGradient></defs>
+<rect x="28" y="35" width="165" height="180" rx="12" fill="#111c2a" stroke="#74ffda" stroke-opacity=".7"/>
+<circle cx="110" cy="125" r="68" fill="url(#mriGlow)"/><path d="M110 61c-33 0-51 27-51 62 0 38 22 66 51 66s51-28 51-66c0-35-18-62-51-62Z" stroke="#aabfff" stroke-width="2" opacity=".9"/>
+<path d="M110 66c-18 13-29 32-29 58s11 48 29 63m0-121c18 13 29 32 29 58s-11 48-29 63M65 111h90M67 139h86" stroke="#aabfff" opacity=".5"/>
+<circle cx="130" cy="117" r="13" fill="#74ffda" fill-opacity=".25" stroke="#74ffda"/>
+<path d="M193 125h42m0 0-9-7m9 7-9 7" stroke="#74ffda" stroke-width="2"/>
+<rect x="245" y="54" width="145" height="142" rx="10" fill="#0d292b" stroke="#74ffda"/><path d="M267 88h101M267 112h75M267 136h90M267 160h58" stroke="#74ffda" opacity=".65"/>
+<path d="M390 125h40m0 0-9-7m9 7-9 7" stroke="#74ffda" stroke-width="2"/>
+<rect x="440" y="54" width="150" height="142" rx="10" fill="#0d292b" stroke="#74ffda"/><rect x="473" y="87" width="83" height="76" rx="5" stroke="#74ffda" stroke-width="2"/><rect x="497" y="103" width="35" height="40" rx="3" fill="#74ffda" fill-opacity=".15" stroke="#74ffda"/>
+<g fill="#74ffda" font-family="monospace" font-size="14" letter-spacing="1"><text x="70" y="24">MRI INPUT</text><text x="257" y="40">CLASSIFICATION</text><text x="477" y="40">LOCALIZATION</text></g>
+</svg></div></div>
+<div class="project-facts"><div class="fact"><span>Domain</span><strong>Computer Vision</strong></div><div class="fact"><span>Models</span><strong>CNN · EfficientNet · U-Net</strong></div><div class="fact"><span>Detection</span><strong>YOLOv8</strong></div><div class="fact"><span>Tasks</span><strong>3 CV tasks</strong></div></div>
+</section>
+<section class="project-body"><div class="project-content"><section class="content-section"><div class="section-kicker">01 / Overview</div><h2>One MRI workflow, three complementary tasks</h2><p>The project explores brain MRI analysis across four tumor classes using three computer-vision tasks: image classification, pixel-level segmentation, and object detection. Each model provides a different view of the same problem: identifying the image class, outlining tumor regions, and localizing them with bounding boxes.</p></section><section class="content-section"><div class="section-kicker">02 / Model pipeline</div><h2>Classification, segmentation and localization</h2><div class="process-list">
+<div class="process-item"><div class="process-num">01</div><div><h3>Baseline classification</h3><p>A custom CNN was trained to classify MRI images across four tumor classes, establishing a 90% accuracy baseline.</p></div></div>
+<div class="process-item"><div class="process-num">02</div><div><h3>Transfer learning with EfficientNet</h3><p>Fine-tuning an EfficientNet backbone improved the reported classification accuracy to 96%.</p></div></div>
+<div class="process-item"><div class="process-num">03</div><div><h3>U-Net tumor segmentation</h3><p>U-Net predicts a pixel-level mask for the tumor region. Evaluation includes Dice coefficient, IoU, and pixel-level accuracy.</p></div></div>
+<div class="process-item"><div class="process-num">04</div><div><h3>YOLOv8 detection</h3><p>YOLOv8 identifies and localizes tumor regions with bounding boxes, evaluated using mAP, precision, and recall.</p></div></div>
+</div></section><section class="content-section"><div class="section-kicker">03 / Validation results</div><h2>Project validation results</h2><p>These scores describe the project validation dataset only. Clinical performance has not been evaluated here.</p><div class="results">
+<div class="result"><strong>90%</strong><span>Baseline CNN classification accuracy</span></div>
+<div class="result"><strong>96%</strong><span>EfficientNet classification accuracy</span></div>
+<div class="result"><strong>90%</strong><span>U-Net validation Dice</span></div>
+<div class="result"><strong>83%</strong><span>U-Net validation IoU</span></div>
+<div class="result"><strong>99.8%</strong><span>Pixel-level accuracy</span></div>
+<div class="result"><strong>96%</strong><span>YOLOv8 mAP@50</span></div>
+<div class="result"><strong>79%</strong><span>YOLOv8 mAP@50–95</span></div>
+<div class="result"><strong>96%</strong><span>YOLOv8 precision</span></div>
+<div class="result"><strong>94%</strong><span>YOLOv8 recall</span></div>
+</div></section><section class="content-section"><div class="section-kicker">04 / Training approach</div><h2>How I trained the models</h2><p>Training incorporated data augmentation, dropout, regularization, learning-rate decay, early stopping, and model checkpointing. The workflow compared model outputs using metrics appropriate to classification, segmentation, and detection.</p></section></div>
+<aside class="snapshot"><h3>Project snapshot</h3><div class="tag-list"><span>Python</span><span>PyTorch</span><span>CNN</span><span>EfficientNet</span><span>U-Net</span><span>YOLOv8</span><span>Transfer Learning</span><span>Computer Vision</span></div><dl><dt>Project type</dt><dd>Deep Learning · Computer Vision</dd><dt>Data</dt><dd>Brain MRI images</dd><dt>Tasks</dt><dd>Classification · Segmentation · Detection</dd><dt>Evaluation</dt><dd>Accuracy · Dice · IoU · mAP</dd></dl><a class="aside-link" href="../assets/Mohamed_Wael_CV.pdf" download="Mohamed_Wael_CV.pdf" type="application/pdf">Download CV <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg></a></aside>
+</section>
+<section class="next-project"><div class="next-inner"><div><span>Continue exploring</span><strong>Mini-RAG</strong></div><a class="btn btn-quiet" href="mini-rag.html">Previous project ↗</a></div></section>
+</div></main>
+<footer class="site-footer"><div class="container footer-row">
+<span>© 2026 Mohamed Wael</span><div class="footer-links"><a href="https://github.com/mowael1" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/mowael1" target="_blank" rel="noopener">LinkedIn</a><a href="mailto:mohamed.wael5877@gmail.com">Email</a></div><span>Brain Tumor MRI Detection · Project details</span>
+</div></footer>
+
+<script src="../assets/project-links.js"></script>
+</body></html>
