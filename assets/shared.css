@@ -45,7 +45,7 @@ header.site-header {height:auto}
 
 header .brand,header .logo {display:flex;align-items:center;gap:9px;font:700 17px var(--sans);letter-spacing:-.6px;white-space:nowrap}
 
-header :is(.brand,.logo) svg {width:39px;color:var(--mint)}
+header .brand-icon {display:block;width:36px;height:36px;flex:none}
 
 header nav,header .nav-links {font:14px var(--sans);gap:clamp(16px,1.7vw,26px)}
 
@@ -69,13 +69,15 @@ header .nav-cta,header .row>.btn {font:600 12px var(--sans);padding:0 14px;min-h
 
   header .brand,header .logo {font-size:14px;gap:6px}
 
-  header :is(.brand,.logo) svg {width:30px}
+  header .brand-icon {width:30px;height:30px}
 
 }
 
 @media(max-width:355px){
 
-  header .brand svg,header .logo svg {display:none}
+  header .brand-icon {width:25px;height:25px}
+  header .brand,header .logo {font-size:12px;gap:5px}
+  header .glyph {display:none}
 
 }
 
@@ -173,7 +175,7 @@ main>.wrap h2 {font-size:clamp(28px,3vw,40px)}
 
   .bio .actions {display:grid;grid-template-columns:1fr 1fr}
 
-  .actions .cv-hero {grid-column:1/-1}
+
 
   .bio .actions .btn {min-height:44px}
 
@@ -256,6 +258,7 @@ header .glyph {width:15px;height:15px}
 #experience .experience-list summary:hover {background:#ffffff03}
 #experience .experience-list summary::after {grid-area:auto;font:22px var(--sans)}
 #experience summary div span {font-size:14px;line-height:1.5;margin-top:4px;color:#afb7be}
+#experience summary div .work-location {font-size:12px;color:#99cabb;margin-top:3px}
 #experience .experience-list time,.education-card time {font:12px/1.5 ui-monospace,Consolas,monospace;white-space:nowrap;letter-spacing:0;color:#b6c5c8}
 #experience .experience-list p {margin:0 70px 10px 98px;max-width:80ch;line-height:1.75}
 #experience .experience-list p:last-child {margin-bottom:25px}
@@ -278,17 +281,28 @@ main .wrap #education h2 {font:11px monospace;letter-spacing:1.35px;margin:0 0 1
 .about-highlights .glyph {display:block;color:var(--mint);width:21px;height:21px;margin-bottom:13px}
 .about-highlights>div {background:#151719;padding:17px}
 .about-highlights h3 {line-height:1.4}
+.about-copy strong {color:var(--mint);font-weight:600}
+#about .about-highlights p {font-size:13px;line-height:1.65}
+@media(max-width:600px) {
+  #about .about-highlights {grid-template-columns:1fr}
+}
 .toolkit {display:flex;flex-direction:column}
-.skills-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 24px;margin:8px 0 0;align-content:space-between;flex:1}
-.skill-group:last-child {grid-column:1/-1}
-.skill-group dt {display:flex;gap:9px;align-items:center;font-size:14px;font-weight:600;letter-spacing:-.012em}
-.skill-group .glyph {width:29px;height:29px;color:#87deca;padding:5px;border-radius:8px;background:#83f4d412}
-.skill-group:nth-child(3n+1) .glyph {color:#a7c7ea;background:#8bbcff14}
-.skill-group:nth-child(3n) .glyph {color:#c9b6ef;background:#b6a7ed12}
-.skill-group dd {color:#b6bec4;font-size:13px;margin:8px 0 0;line-height:1.7}
+.skills-grid {
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;
+  margin:0;flex:1;overflow:hidden;border-radius:15px;border:1px solid #ffffff17;
+  background:#2a2c2e;
+}
+.skill-group {background:#141617;padding:16px;transition:background-color .2s}
+.skill-group:hover {background:#192221}
+.skill-group dt {display:flex;align-items:center;gap:8px;font-size:14px;line-height:1.35;font-weight:650;letter-spacing:-.015em}
+.skill-group .glyph {width:25px;height:25px;color:#87deca;padding:4px;border-radius:7px;background:#83f4d412}
+.skill-group:nth-child(-n+4) .glyph {color:#aacff5;background:#8bbcff14}
+.skill-group:nth-child(n+9) .glyph {color:#c9b6ef;background:#b6a7ed12}
+.skill-group dd {color:#aebbbf;font-size:13px;margin:9px 0 0;line-height:1.55}
+.skill-group .stack {display:block;color:#e0e9eb;font-weight:500;margin-bottom:4px;text-wrap:pretty}
 @media(max-width:1100px){
   .bio .actions .btn {padding-inline:12px;font-size:12px}
-  .skills-grid {gap:18px 16px}
+  .skill-group {padding:13px}
   .skill-group dt {font-size:13px}
   .about-highlights>div {padding:13px}
 }
@@ -296,7 +310,7 @@ main .wrap #education h2 {font:11px monospace;letter-spacing:1.35px;margin:0 0 1
   .hero-status .eyebrow:before {display:none}
   .bio .hero-status {gap:12px}
   .about-highlights>div {padding:16px}
-  .skills-grid {gap:22px 28px}
+  .skill-group {padding:16px}
   .rag-flow button {font-size:11px}
   .rag-flow {padding:18px 10px;gap:17px;min-height:202px}
   .flow-note {font-size:12px}
@@ -316,14 +330,14 @@ main .wrap #education h2 {font:11px monospace;letter-spacing:1.35px;margin:0 0 1
   #education .education-card {grid-template-columns:auto minmax(0,1fr);gap:6px 12px}
   #education .org-logo {align-self:start}
   #education time {grid-column:2;margin:0}
-  .skills-grid {gap:20px}
+
   .about-highlights .glyph {margin-bottom:8px}
   .rag-flow button {font-size:11px}
 }
 @media(max-width:560px){
   .skills-grid {grid-template-columns:1fr}
   .skill-group dt {font-size:14px}
-  .skill-group dd {margin:3px 0 0 38px}
+  .skill-group dd {margin:4px 0 0 33px}
   .about-highlights>div {padding:13px}
   .about-highlights .glyph {float:left;margin:0 10px 0 0}
   .about-highlights h3 {margin:0 0 5px;line-height:21px}
@@ -336,10 +350,97 @@ main .wrap #education h2 {font:11px monospace;letter-spacing:1.35px;margin:0 0 1
 
 @media(min-width:761px) and (max-width:940px) {
   .bio .actions {display:grid;grid-template-columns:1fr 1fr;max-width:365px}
-  .bio .actions .cv-hero {grid-column:1/-1}
   .project-card .cover,.rag-card .rag-flow {height:215px;aspect-ratio:auto}
 }
 @media(max-width:500px){
   .bio .actions .btn {gap:6px;padding-inline:7px}
   .flow-note {max-width:32ch}
+}
+
+/* Projects */
+.filters:not([hidden]) {display:flex;gap:6px;flex-wrap:wrap;margin:-4px 0 25px}
+.filters button {border-radius:22px;min-height:40px;padding:0 17px;font-size:13px;font-weight:500;border:1px solid var(--line);color:#c1ccce;background:#131719}
+.filters button:hover {border-color:#74ffda88;color:var(--mint)}
+.filters [aria-pressed=true] {background:#74ffda16;border-color:#74ffda77;color:var(--mint)}
+.filter-status {position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
+.project-card[hidden] {display:none}
+.project-card {transition:transform .32s cubic-bezier(.2,.75,.3,1),box-shadow .32s,border-color .32s}
+.project-card:focus-within,.project-card:hover {border-color:#74ffda77;box-shadow:0 16px 40px #0004,0 0 24px #74ffda09}
+.project-cta {transition:color .24s,border-color .24s}
+.project-card:is(:hover,:focus-within) .project-cta {color:var(--mint);border-color:#74ffda44}
+.project-card:is(:hover,:focus-within) .project-cta b {transform:translate(3px,-3px)}
+@media(min-width:761px) {
+ .project-grid.single-result {grid-template-columns:1fr}
+ .single-result .project-card.rag-card:not([hidden]),.single-result .project-card:not(.rag-card) .project-link {display:grid;grid-template-columns:1fr 1fr}
+ .single-result .project-card :is(.cover,.rag-flow) {height:100%;aspect-ratio:auto;min-height:245px;border:0;border-right:1px solid var(--line)}
+ .single-result .cover svg {max-height:285px}
+ .single-result .project-copy {padding:12px 26px 22px}
+}
+@media(max-width:500px){
+ .filters:not([hidden]) {gap:5px}
+ .filters button {padding:0 11px;font-size:12px}
+}
+@media(max-width:359px) {
+ .filters button {padding:0 8px;font-size:11px}
+}
+@media(hover:none),(prefers-reduced-motion:reduce) {
+ .project-card:is(:hover,:focus-within) .project-cta b {transform:none}
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ .project-card:hover {transform:translateY(-5px)}
+ .project-card:hover .cover svg {transform:scale(1.06) rotate(-2deg)}
+ .project-card:hover .flow-steps::before {animation:flow 2s linear infinite}
+}
+
+/* The header keeps the single CV action visible as the page scrolls. */
+.site-header:has([download]) ~ main .snapshot .aside-link[download] {display:none}
+#experience .role-details {margin:0 70px 24px 98px;max-width:82ch;color:#bfc8ca;font-size:14px;line-height:1.65}
+#experience .experience-list .role-details p {color:#edf3f3;margin:0 0 12px;line-height:1.65}
+.role-details ul {margin:0;padding-left:18px}
+.role-details li {padding-left:4px;margin-top:7px}
+.role-details li::marker {color:var(--mint)}
+.training-metrics {display:flex;gap:36px;margin:0 0 18px}
+.training-metrics div {display:flex;flex-direction:column-reverse;justify-content:end}
+.training-metrics dt {font-size:12px;line-height:1.4}
+.training-metrics dd {margin:0;font-size:22px;font-weight:650;color:var(--mint)}
+@media(max-width:760px) {
+ #experience .role-details {margin:0 18px 20px;font-size:13px}
+ .training-metrics {gap:12px;display:grid;grid-template-columns:repeat(3,1fr)}
+ .training-metrics div {justify-content:flex-end}
+ .training-metrics dt {font-size:11px}
+ .training-metrics dd {font-size:20px}
+}
+
+/* Contact */
+main #contact {padding:54px 0 0}
+.contact-panel {
+  display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:32px;
+  background:radial-gradient(ellipse at 90% 120%,#1c514740,transparent 65%),#101617;
+  border:1px solid #74ffda30;border-radius:18px;padding:clamp(30px,4vw,54px);
+}
+#contact h2 {margin:17px 0 13px;line-height:1.15;letter-spacing:-.045em}
+.contact-intro p {max-width:57ch;line-height:1.7;color:#b4c1c3}
+.contact-options {position:relative}
+#contact .contact-actions {gap:9px}
+#contact .btn {font-size:13px;min-height:44px;gap:9px}
+#copy-email {min-width:128px}
+.email-address {display:block;margin:13px 0 0;color:#d3e2e2;font-size:14px;user-select:all}
+.copy-status {position:absolute;top:100%;left:0;font-size:12px;line-height:1.45;color:var(--mint);margin-top:5px}
+.contact-bottom {display:flex;align-items:center;justify-content:space-between;gap:20px;padding:28px 0 32px;font-size:13px;color:#aab7bd}
+#contact .links {margin:0}
+#contact .links a,.to-top {display:inline-flex;gap:8px;align-items:center;font-size:13px;min-height:42px}
+#contact .links svg {width:17px;height:17px}
+.to-top .glyph {color:var(--mint)}
+@media(max-width:860px) {
+ .contact-panel {grid-template-columns:1fr;gap:22px;padding-bottom:46px}
+}
+@media(max-width:600px) {
+ main #contact {padding-top:36px}
+ .contact-panel {padding:25px 19px 54px;gap:20px}
+ #contact .contact-actions {display:grid;grid-template-columns:1fr 1fr}
+ #contact .btn {padding:0 7px;gap:6px;font-size:12px;min-width:0}
+ #contact .contact-bottom {display:grid;grid-template-columns:1fr auto;gap:16px 8px;padding:20px 0}
+ .contact-bottom>span {grid-row:2;grid-column:1/-1;font-size:12px;border-top:1px solid var(--line);padding-top:18px}
+ #contact .links {gap:10px}
+ #contact .links a,.to-top {font-size:12px;gap:5px}
 }

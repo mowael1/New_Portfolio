@@ -171,3 +171,68 @@ main{overflow:hidden}
  .fact strong,.project-facts .fact strong {font-size:12px}
  .eyebrow {line-height:1.6}
 }
+
+/* Mini-RAG architecture */
+[data-project="mini-rag"] .project-hero {padding-bottom:0;border:0}
+[data-project="mini-rag"] .project-lead {font-size:16px;max-width:68ch;margin-bottom:0}
+[data-project="mini-rag"] .snapshot {grid-row:auto}
+.architecture {margin-top:34px}
+.arch-heading {display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:16px}
+.arch-heading h2 {font-size:23px;letter-spacing:-.04em;line-height:1.25;margin:0}
+.arch-heading p {font-size:13px;color:#a9baba;margin:0}
+.arch-shell {display:grid;grid-template-columns:minmax(0,1.85fr) minmax(290px,1fr);overflow:hidden;border-radius:16px;border:1px solid #ffffff22;background:#101617}
+.arch-map {
+  --gap:clamp(24px,3vw,48px);--rise:49px;
+  display:grid;align-content:center;gap:var(--rise);padding:53px 34px 28px;
+  background:radial-gradient(#91f4e21c .75px,transparent 1px) center/17px 17px,radial-gradient(ellipse at 24% 10%,#123532a1,transparent 78%),#0b1416;
+}
+.arch-lane {position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}
+.lane-label {position:absolute;bottom:calc(100% + 9px);left:0;font:10px monospace;letter-spacing:1.15px;text-transform:uppercase;color:#a4bdbc}
+.arch-node {
+  position:relative;display:flex;flex-direction:column;gap:8px;justify-content:center;align-items:center;
+  border-radius:10px;min-height:88px;color:#edf5f3;border:1px solid #354a49;background:#101f21;
+  cursor:pointer;font:550 13px/1.3 var(--sans);padding:12px 5px 9px;
+}
+.arch-node .glyph {width:23px;height:23px;color:#8ae8cd}
+.arch-index {position:absolute;left:9px;top:8px;font:10px monospace;color:#95aaa9}
+.arch-node:hover {border-color:#74ffda80}
+.arch-node[aria-pressed=true] {color:var(--mint);background:#153935;border-color:var(--mint);box-shadow:0 0 18px #74ffda10}
+.arch-lane:last-child button:nth-of-type(1) {grid-area:1/3}
+.arch-lane:last-child button:nth-of-type(2) {grid-area:1/2}
+.arch-lane:last-child button:nth-of-type(3) {grid-area:1/1}
+.arch-node:not(:last-child)::after,.arch-lane:first-child button:last-child::before,.arch-lane:nth-child(2) button:last-child::before {
+  content:"";display:block;position:absolute;height:10px;width:var(--gap);left:calc(100% + 1px);top:calc(50% - 5px);
+  background:#71b4a4;pointer-events:none;
+  clip-path:polygon(0 44%,calc(100% - 8px) 44%,calc(100% - 12px) 0,calc(100% - 9px) 0,calc(100% - 4px) 50%,calc(100% - 9px) 100%,calc(100% - 12px) 100%,calc(100% - 8px) 56%,0 56%);
+}
+.arch-lane:last-child button::after {left:auto;right:calc(100% + 1px);transform:rotate(180deg)}
+.arch-lane:first-child button:last-child::before,.arch-lane:nth-child(2) button:last-child::before {width:var(--rise);left:50%;top:calc(100% + 1px);transform-origin:0 50%;transform:translateY(-5px) rotate(90deg)}
+.arch-inspector {border-left:1px solid var(--line);padding:clamp(20px,2.4vw,34px);display:flex;flex-direction:column;justify-content:center;gap:24px}
+.arch-counter {font:11px monospace;letter-spacing:1.3px;text-transform:uppercase;color:var(--mint)}
+.arch-inspector h3 {font-size:22px;line-height:1.24;letter-spacing:-.035em;margin:12px 0}
+.arch-inspector p {font-size:14px;line-height:1.75;margin:0;color:#bcc9ca}
+.arch-tools {display:block;color:#cde7df;font-size:12px;margin-top:16px}
+.arch-controls {display:flex;gap:9px}
+.arch-controls button {width:44px;height:44px;border:1px solid #ffffff35;background:#ffffff05;color:var(--mint);border-radius:50%;cursor:pointer;font-size:20px;line-height:1}
+.arch-controls button:disabled {opacity:.32;cursor:default}
+.arch-controls button:enabled:hover {border-color:var(--mint)}
+@media(max-width:920px) {
+ .arch-shell {grid-template-columns:1fr}
+ .arch-inspector {border-left:0;border-top:1px solid var(--line);gap:12px;min-height:235px;justify-content:space-between}
+ .arch-map {padding:46px 23px 23px}
+}
+@media(max-width:600px) {
+ .arch-heading {flex-direction:column;align-items:start}
+ .arch-heading h2 {font-size:21px}
+ .architecture {margin-top:25px}
+ .arch-map {--gap:18px;--rise:39px;padding:37px 12px 16px}
+ .arch-node {min-height:81px;font-size:11px;padding:13px 4px 7px;gap:6px}
+ .arch-node .glyph {width:19px;height:19px}
+ .arch-index {top:5px;left:5px;font-size:9px}
+ .lane-label {font-size:9px;bottom:calc(100% + 7px)}
+ .arch-inspector {padding:17px;min-height:278px}
+ .arch-inspector h3 {font-size:19px;margin:7px 0}
+ .arch-inspector p {font-size:13px;line-height:1.65}
+ .arch-tools {margin-top:9px}
+ [data-project="mini-rag"] .project-lead {font-size:14px}
+}

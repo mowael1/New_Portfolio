@@ -1,53 +1,84 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="A bilingual FastAPI backend that finds passages in PDF and TXT files and uses them to answer questions in Arabic and English."><meta name="theme-color" content="#070c0f">
-<title>Mini-RAG | Mohamed Wael</title><link rel="stylesheet" href="../assets/project.css"><meta property="og:type" content="website">
-<meta property="og:title" content="Mini-RAG | Mohamed Wael">
-<meta property="og:description" content="A bilingual FastAPI backend that finds passages in PDF and TXT files and uses them to answer questions in Arabic and English.">
-<link rel="icon" href="../assets/favicon.svg">
-<link rel="stylesheet" href="../assets/shared.css">
-<script defer src="../assets/navigation.js"></script></head>
-<body data-project="mini-rag">
-<header class="site-header"><div class="container navbar">
-<a class="brand" href="../index.html#home"><svg viewBox="0 0 52 32" fill=none stroke=currentColor stroke-width=4 stroke-linejoin=round aria-hidden=true><path d="M2 29L10 4l7 20L26 4l9 24 7-20M18 4l8 24L35 4l7 20 8-21"/></svg><span>Mohamed Wael</span></a>
-<nav id="main-nav" class="nav-links" aria-label="Main navigation"><a href="../index.html#home">Home</a><a href="../index.html#projects">Projects</a><a href="../index.html#experience">Experience</a><a href="../index.html#education">Education</a><a href="../index.html#about">About</a><a href="../index.html#contact">Contact</a></nav>
-<a class="nav-cta" href="../assets/Mohamed_Wael_CV.pdf" download="Mohamed_Wael_CV.pdf" type="application/pdf">Download CV <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg></a>
-<button class="menu-btn" aria-label="Toggle navigation" aria-controls="main-nav" aria-expanded="false">☰</button>
-</div></header>
-<main><div class="container">
-<a class="back-link" href="../index.html#projects">← Back to selected work</a>
-<section class="project-hero">
-<div class="hero-grid"><div class="project-intro">
-<div class="eyebrow">Project 01 · Generative AI / Backend</div>
-<h1 class="project-title">Mini-RAG<em>.</em></h1>
-<p class="project-lead">A bilingual FastAPI backend that finds passages in PDF and TXT files and uses them to answer questions in Arabic and English.</p>
-<div class="project-actions" data-project="mini-rag">
-<a class="btn btn-primary action-github" hidden target="_blank" rel="noopener">GitHub repository ↗</a>
-<a class="btn btn-quiet action-linkedin" hidden target="_blank" rel="noopener">LinkedIn post ↗</a>
-<a class="btn btn-quiet action-live" hidden target="_blank" rel="noopener">Live demo ↗</a>
-</div></div>
-<div class="rag-flow" role="group" aria-label="Explore the three stages of Mini-RAG">PDF / TXT → Vector database → LLM</div></div>
-<div class="project-facts"><div class="fact"><span>Domain</span><strong>Generative AI</strong></div><div class="fact"><span>Interface</span><strong>FastAPI backend</strong></div><div class="fact"><span>Languages</span><strong>Arabic & English</strong></div><div class="fact"><span>Input</span><strong>PDF & TXT</strong></div></div>
-</section>
-<section class="project-body"><div class="project-content"><section class="content-section"><div class="section-kicker">01 / Overview</div><h2>Make private documents searchable and useful</h2><p>Mini-RAG is a bilingual backend workflow for uploading PDF and TXT files, extracting and splitting their content, generating embeddings, and retrieving relevant passages when a user asks a question. The retrieved context is passed to an LLM so answers are grounded in the source documents, with Arabic and English prompt templates.</p></section><section class="content-section"><div class="section-kicker">02 / How it works</div><h2>From uploaded files to grounded answers</h2><div class="process-list">
-<div class="process-item"><div class="process-num">01</div><div><h3>Document ingestion & chunking</h3><p>LangChain document loaders process PDF and TXT files. Recursive text splitting prepares the extracted content as manageable chunks for retrieval.</p></div></div>
-<div class="process-item"><div class="process-num">02</div><div><h3>Embeddings & vector retrieval</h3><p>Document chunks are converted into embeddings and stored through a unified vector-storage layer supporting Qdrant and PostgreSQL with pgvector.</p></div></div>
-<div class="process-item"><div class="process-num">03</div><div><h3>Configurable LLM layer</h3><p>A Factory pattern separates model selection from the application workflow, allowing supported LLM providers to be switched through configuration.</p></div></div>
-<div class="process-item"><div class="process-num">04</div><div><h3>Asynchronous data layer</h3><p>FastAPI connects to PostgreSQL through SQLAlchemy and asyncpg. Alembic manages migrations, while HNSW indexing supports vector similarity search.</p></div></div>
-<div class="process-item"><div class="process-num">05</div><div><h3>Bilingual grounded responses</h3><p>Arabic and English prompts guide answer generation using retrieved document context instead of relying on unsupported information.</p></div></div>
-</div></section><section class="content-section"><div class="section-kicker">03 / Engineering decisions</div><h2>Changing models and storage independently</h2><div class="decision-grid">
-<div class="decision"><strong>Storage abstraction</strong><span>Qdrant and pgvector can be used behind a shared vector-store interface.</span></div>
-<div class="decision"><strong>Provider flexibility</strong><span>The Factory pattern keeps provider selection separate from RAG orchestration.</span></div>
-<div class="decision"><strong>Async persistence</strong><span>Asynchronous database access supports the API layer without blocking request handling.</span></div>
-<div class="decision"><strong>Structured data</strong><span>Projects, files, and document chunks are represented through relational schemas and migrations.</span></div>
-</div></section></div>
-<aside class="snapshot"><h3>Project snapshot</h3><div class="tag-list"><span>Python</span><span>FastAPI</span><span>LangChain</span><span>Qdrant</span><span>PostgreSQL</span><span>pgvector</span><span>SQLAlchemy</span><span>asyncpg</span><span>Alembic</span><span>HNSW</span></div><dl><dt>Project type</dt><dd>Backend · Generative AI · RAG</dd><dt>Languages</dt><dd>Arabic & English</dd><dt>Input formats</dt><dd>PDF · TXT</dd><dt>Architecture</dt><dd>Factory pattern · Vector-store abstraction</dd></dl><a class="aside-link" href="../assets/Mohamed_Wael_CV.pdf" download="Mohamed_Wael_CV.pdf" type="application/pdf">Download CV <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg></a></aside>
-</section>
-<section class="next-project"><div class="next-inner"><div><span>Continue exploring</span><strong>Brain Tumor MRI Detection</strong></div><a class="btn btn-quiet" href="brain-tumor-mri.html">Next project ↗</a></div></section>
-</div></main>
-<footer class="site-footer"><div class="container footer-row">
-<span>© 2026 Mohamed Wael</span><div class="footer-links"><a href="https://github.com/mowael1" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/mowael1" target="_blank" rel="noopener">LinkedIn</a><a href="mailto:mohamed.wael5877@gmail.com">Email</a></div><span>Mini-RAG · Project details</span>
-</div></footer>
-
-<script src="../assets/project-links.js"></script>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A bilingual FastAPI backend that finds passages in PDF and TXT files and uses them to answer questions in Arabic and English."><meta name="theme-color" content="#070c0f">
+<title>Mini-RAG | Mohamed Wael</title><link rel="stylesheet" href="../assets/project.css"><meta property="og:type" content="website">
+<meta property="og:title" content="Mini-RAG | Mohamed Wael">
+<meta property="og:description" content="A bilingual FastAPI backend that finds passages in PDF and TXT files and uses them to answer questions in Arabic and English.">
+<link rel="icon" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../assets/shared.css">
+<script defer src="../assets/navigation.js"></script></head>
+<body data-project="mini-rag">
+<header class="site-header"><div class="container navbar">
+<a class="brand" href="../index.html#home"><img class="brand-icon" src="../assets/favicon.svg" width="36" height="36" alt=""><span>Mohamed Wael</span></a>
+<nav id="main-nav" class="nav-links" aria-label="Main navigation"><a href="../index.html#home">Home</a><a href="../index.html#projects">Projects</a><a href="../index.html#experience">Experience</a><a href="../index.html#education">Education</a><a href="../index.html#about">About</a><a href="../index.html#contact">Contact</a></nav>
+<a class="nav-cta" href="../assets/Mohamed_Wael_CV.pdf" download="Mohamed_Wael_CV.pdf" type="application/pdf">Download CV <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg></a>
+<button class="menu-btn" aria-label="Toggle navigation" aria-controls="main-nav" aria-expanded="false">☰</button>
+</div></header>
+<main><div class="container">
+<a class="back-link" href="../index.html#projects">← Back to selected work</a>
+<section class="project-hero">
+<div class="project-intro">
+<div class="eyebrow">Project 01 · Generative AI / Backend</div>
+<h1 class="project-title">Mini-RAG<em>.</em></h1>
+<p class="project-lead">A bilingual FastAPI backend that finds passages in PDF and TXT files and uses them to answer questions in Arabic and English.</p>
+<div class="project-actions" data-project="mini-rag">
+<a class="btn btn-primary action-github" hidden target="_blank" rel="noopener">GitHub repository ↗</a>
+<a class="btn btn-quiet action-linkedin" hidden target="_blank" rel="noopener">LinkedIn post ↗</a>
+<a class="btn btn-quiet action-live" hidden target="_blank" rel="noopener">Live demo ↗</a>
+</div></div>
+</section>
+<section class="architecture" aria-labelledby="arch-title">
+  <div class="arch-heading">
+    <h2 id="arch-title">System architecture</h2>
+    <p>Select a step to explore how it works.</p>
+  </div>
+  <div class="arch-shell">
+    <div class="arch-map" role="group" aria-label="Document indexing, retrieval and response generation">
+      <div class="arch-lane"><div class="lane-label">Index documents</div>
+        <button type="button" class="arch-node" aria-controls="arch-detail" aria-pressed="true" data-title="Load the documents" data-summary="The API accepts PDF or TXT files for a project. Document loaders extract the text so the rest of the pipeline can treat both formats the same way." data-tools="FastAPI · LangChain"><span class="arch-index">01</span><svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l5 5v13H6zM14 3v6h5M9 13h7M9 17h5"/></svg><span>Source files</span></button>
+        <button type="button" class="arch-node" aria-controls="arch-detail" aria-pressed="false" data-title="Split the text" data-summary="A recursive text splitter breaks long documents into smaller passages. Each passage stays linked to its source file and project." data-tools="Recursive text splitting"><span class="arch-index">02</span><svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h16v7H4zM4 14h16v7H4zM8 6.5h8M8 17.5h8"/></svg><span>Text chunks</span></button>
+        <button type="button" class="arch-node" aria-controls="arch-detail" aria-pressed="false" data-title="Index the passages" data-summary="An embedding model converts each passage into a vector. A shared storage interface writes the vectors to Qdrant or PostgreSQL with pgvector." data-tools="Embeddings · Qdrant · pgvector"><span class="arch-index">03</span><svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6a8 3 0 1 0 16 0 8 3 0 1 0-16 0v12a8 3 0 0 0 16 0V6M4 12a8 3 0 0 0 16 0"/></svg><span>Vector store</span></button>
+      </div>
+      <div class="arch-lane"><div class="lane-label">Retrieve passages</div>
+        <button type="button" class="arch-node" aria-controls="arch-detail" aria-pressed="false" data-title="Ask in Arabic or English" data-summary="The user sends a question to the API. The original wording is kept for the final prompt while a separate representation is used for search." data-tools="FastAPI · Arabic & English"><span class="arch-index">04</span><svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v13H9l-6 4zM8 9h8M8 13h4"/></svg><span>Question</span></button>
+        <button type="button" class="arch-node" aria-controls="arch-detail" aria-pressed="false" data-title="Represent the question" data-summary="The embedding model turns the question into a vector in the same space as the stored passages. This lets the search match passages with similar meanings even when the wording differs." data-tools="Query embedding"><span class="arch-index">05</span><svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6m4-10v14m4-16v18m4-14v10m4-8v6"/></svg><span>Query vector</span></button>
+        <button type="button" class="arch-node" aria-controls="arch-detail" aria-pressed="false" data-title="Find relevant passages" data-summary="The vector store compares the question vector with the indexed passages. The search returns the nearest matches for the selected project." data-tools="Vector similarity · HNSW"><span class="arch-index">06</span><svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0ZM16 15l5 6"/></svg><span>Similarity search</span></button>
+      </div>
+      <div class="arch-lane"><div class="lane-label">Generate answer</div>
+        <button type="button" class="arch-node" aria-controls="arch-detail" aria-pressed="false" data-title="Assemble the evidence" data-summary="The retrieved passages and the original question are combined in an Arabic or English prompt. The passages provide the source material for the answer." data-tools="Bilingual prompt templates"><span class="arch-index">07</span><svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7l9-5 9 5-9 5zM3 12l9 5 9-5M3 17l9 5 9-5"/></svg><span>Context</span></button>
+        <button type="button" class="arch-node" aria-controls="arch-detail" aria-pressed="false" data-title="Generate a response" data-summary="The selected language model receives the question and its supporting passages. A model factory keeps the choice of provider separate from the retrieval logic." data-tools="Factory pattern · LLM integration"><span class="arch-index">08</span><svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6ZM19 2v5m-2.5-2.5h5"/></svg><span>LLM</span></button>
+        <button type="button" class="arch-node" aria-controls="arch-detail" aria-pressed="false" data-title="Return the answer" data-summary="The API returns a response in Arabic or English based on the retrieved context. A new question can reuse the indexed documents without processing the files again." data-tools="FastAPI · Bilingual response"><span class="arch-index">09</span><svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v14H9l-6 4zM8 11l3 3 5-6"/></svg><span>Answer</span></button>
+      </div>
+    </div>
+    <div class="arch-inspector">
+      <div id="arch-detail" aria-live="polite" aria-atomic="true">
+        <span class="arch-counter">Step 01 / 09</span>
+        <h3>Load the documents</h3>
+        <p>The API accepts PDF or TXT files for a project. Document loaders extract the text so the rest of the pipeline can treat both formats the same way.</p>
+        <span class="arch-tools">FastAPI · LangChain</span>
+      </div>
+      <div class="arch-controls">
+        <button type="button" data-delta="-1" aria-label="Previous step" disabled>←</button>
+        <button type="button" data-delta="1" aria-label="Next step">→</button>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="project-body"><div class="project-content"><section class="content-section"><div class="section-kicker">Implementation</div><h2>Changing models and storage independently</h2>
+<p>I separated document indexing from question answering so each new query can reuse the stored passages. The API uses SQLAlchemy with asyncpg for asynchronous database access and Alembic for schema migrations.</p>
+<div class="decision-grid">
+<div class="decision"><strong>Storage abstraction</strong><span>Qdrant and pgvector can be used behind a shared vector-store interface.</span></div>
+<div class="decision"><strong>Provider flexibility</strong><span>The Factory pattern keeps provider selection separate from RAG orchestration.</span></div>
+<div class="decision"><strong>Async persistence</strong><span>Asynchronous database access supports the API layer without blocking request handling.</span></div>
+<div class="decision"><strong>Structured data</strong><span>Projects, files, and document chunks are represented through relational schemas and migrations.</span></div>
+</div></section></div>
+<aside class="snapshot"><h3>Project snapshot</h3><div class="tag-list"><span>Python</span><span>FastAPI</span><span>LangChain</span><span>Qdrant</span><span>PostgreSQL</span><span>pgvector</span><span>SQLAlchemy</span><span>asyncpg</span><span>Alembic</span><span>HNSW</span></div><dl><dt>Project type</dt><dd>Backend · Generative AI · RAG</dd><dt>Languages</dt><dd>Arabic & English</dd><dt>Input formats</dt><dd>PDF · TXT</dd><dt>Architecture</dt><dd>Factory pattern · Vector-store abstraction</dd></dl></aside>
+</section>
+<section class="next-project"><div class="next-inner"><div><span>Continue exploring</span><strong>Brain Tumor MRI Detection</strong></div><a class="btn btn-quiet" href="brain-tumor-mri.html">Next project ↗</a></div></section>
+</div></main>
+<footer class="site-footer"><div class="container footer-row">
+<span>© 2026 Mohamed Wael</span><div class="footer-links"><a href="https://github.com/mowael1" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/mowael1" target="_blank" rel="noopener">LinkedIn</a><a href="mailto:mohamed.wael5877@gmail.com">Email</a></div><span>Mini-RAG · Project details</span>
+</div></footer>
+
+<script src="../assets/project-links.js"></script>
 </body></html>

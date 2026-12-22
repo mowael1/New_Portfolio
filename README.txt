@@ -27,3 +27,14 @@ Whenever you replace assets/Mohamed_Wael_CV.pdf, run .\refresh-offline-cv.ps1
 from PowerShell to update assets/cv-offline.js before sharing an offline copy.
 The project links file accepts full URLs. Empty values hide individual links.
 Keep screenshots, backups and test files out of the public site.
+
+PORTFOLIO FOCUS
+The main audience is a hiring team considering Mohamed for his first Junior AI
+Engineer position. Keep the introduction clear for nontechnical recruiters.
+Give each project card a data-category attribute in index.html. The filters
+are generated from the categories of the cards currently on the page.
+
+MINI-RAG FOLLOW-UP
+When ready, add a real bilingual question and answer, a Swagger UI screenshot,
+an example API response, a technical challenge and how it was solved, a public
+repository URL and a short demo video. Leave unavailable links empty.
